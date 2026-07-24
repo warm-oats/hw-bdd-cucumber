@@ -4,8 +4,9 @@ Given(/the following movies exist/) do |movies_table|
   movies_table.hashes.each do |movie|
     # each returned element will be a hash whose key is the table header.
     # you should arrange to add that movie to the database here.
+    # Check
+    Movie.create(movie)
   end
-  pending "Fill in this step in movie_steps.rb"
 end
 
 Then(/(.*) seed movies should exist/) do |n_seeds|
@@ -15,31 +16,55 @@ end
 # Make sure that one string (regexp) occurs before or after another one
 #   on the same page
 
-Then(/^I should see "(.*)" before "(.*)" in the movie list$/) do |e1, e2|
+Then(/^I should see "(.*)" before "(.*)"$/) do |e1, e2|
   #  ensure that that e1 occurs before e2.
   #  page.body is the entire content of the page as a string.
-  pending "Fill in this step in movie_steps.rb"
+  # Check
+  expect(page.body.index(e1)).to be < page.body.index(e2)
 end
 
 
 # Make it easier to express checking or unchecking several boxes at once
 #  "When I check only the following ratings: PG, G, R"
 
-When(/I check the following ratings: (.*)/) do |rating_list|
+When(/I (check|uncheck) the following ratings: (.*)/) do |choice, rating_list|
   # HINT: use String#split to split up the rating_list, then
   #   iterate over the ratings and reuse the "When I check..." or
   #   "When I uncheck..." steps in lines 89-95 of web_steps.rb
-  pending "Fill in this step in movie_steps.rb"
+  # Check
+  rating_list.split(", ").each do |rating|
+    if choice == "check"
+      check(rating)
+    else
+      uncheck(rating)
+    end
+  end
+end
+
+Then(/^I submit the search form on the homepage/) do
+  click_button("ratings_submit")
 end
 
 Then(/^I should (not )?see the following movies: (.*)$/) do |no, movie_list|
   # Take a look at web_steps.rb Then /^(?:|I )should see "([^"]*)"$/
-  pending "Fill in this step in movie_steps.rb"
+  # Check
+  if no
+    movie_list.split(", ").each do |movie|
+      expect(page).not_to have_content(movie)
+    end
+  else
+    movie_list.split(", ").each do |movie|
+      expect(page).to have_content(movie)
+    end
+  end
 end
 
 Then(/^I should see all the movies$/) do
   # Make sure that all the movies in the app are visible in the table
-  pending "Fill in this step in movie_steps.rb"
+
+  Movie.all.each do |movie|
+    expect(page).to have_content(movie.title)
+  end
 end
 
 ### Utility Steps Just for this assignment.

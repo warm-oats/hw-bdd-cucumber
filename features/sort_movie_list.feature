@@ -24,10 +24,16 @@ Background: movies have been added to database
 
 Scenario: sort movies alphabetically
   When I select "Title" from "sort_by"
-  # your steps here
-  Then complete the rest of of this scenario
+  And I check the following ratings: PG, PG-13
+  And I uncheck the following ratings: G, R
+  And I submit the search form on the homepage
+  Then I should see "Raiders of the Lost Ark" before "The Incredibles"
+  And I should see "Chocolat" before "The Help"
 
 Scenario: sort movies in increasing order of release date
   When I select "Release date" from "sort_by"
-  # your steps here
-  Then complete the rest of of this scenario
+  And I check the following ratings: PG, PG-13
+  And I uncheck the following ratings: G, R
+  And I submit the search form on the homepage
+  Then I should see "Raiders of the Lost Ark" before "The Incredibles"
+  And I should see "Chocolat" before "The Help"
